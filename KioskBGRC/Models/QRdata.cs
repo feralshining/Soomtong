@@ -4,8 +4,10 @@ using System.Text;
 using System.IO.Ports;
 using System.Speech.Synthesis;
 using System.Text.RegularExpressions;
+using KioskBGRC.Models;
+using KioskBGRC.Views;
 
-namespace KioskBGRC
+namespace KioskBGRC.Models
 {
     public class QRdata
     {
@@ -45,7 +47,7 @@ namespace KioskBGRC
             }
             else
             {
-                throw new Exception(portName+"포트에 연결할 수 없습니다.");
+                throw new Exception(portName + "포트에 연결할 수 없습니다.");
             }
         }
 

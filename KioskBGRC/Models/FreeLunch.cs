@@ -4,8 +4,10 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using KioskBGRC.Models;
+using KioskBGRC.Views;
 
-namespace KioskBGRC
+namespace KioskBGRC.Models
 {
     public class FreeLunch
     {

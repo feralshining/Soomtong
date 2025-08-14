@@ -1,5 +1,5 @@
 ﻿
-namespace KioskBGRC
+namespace KioskBGRC.Views
 {
     partial class SettingMenu
     {

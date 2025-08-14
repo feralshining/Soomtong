@@ -6,8 +6,10 @@ using Newtonsoft.Json.Linq;
 using System.Net.NetworkInformation;
 using Microsoft.WindowsAPICodePack.Dialogs;
 using System.IO.Ports;
+using KioskBGRC.Models;
+using KioskBGRC.Views;
 
-namespace KioskBGRC
+namespace KioskBGRC.Views
 {
     public partial class SettingMenu : MetroFramework.Forms.MetroForm
     {
@@ -240,7 +242,7 @@ namespace KioskBGRC
                     using (JsonTextReader reader = new JsonTextReader(file))
                     {
                         data = (JObject)JToken.ReadFrom(reader);
-                        if (data.ContainsKey("START_TIME"))data["START_TIME"].Replace(timePicker1.Value.ToString("t"));
+                        if (data.ContainsKey("START_TIME")) data["START_TIME"].Replace(timePicker1.Value.ToString("t"));
                         else data.Add("START_TIME", timePicker1.Value.ToString("t"));
                     }
                 }
@@ -329,12 +331,12 @@ namespace KioskBGRC
                 }
             }
         }
-            #endregion
+        #endregion
         #endregion
 
-         #region "[     기본 설정     ]"
+        #region "[     기본 설정     ]"
         #region "[     에러 디버그 확인     ]"
-            private void btn_debug_Click(object sender, EventArgs e)
+        private void btn_debug_Click(object sender, EventArgs e)
         {
             string directory_path = $"{Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData)}\\KioskBGRC";
             if (!Directory.Exists(directory_path)) Directory.CreateDirectory(directory_path);
@@ -364,7 +366,7 @@ namespace KioskBGRC
             catch (Exception)
             {
                 Application.Exit();
-            } 
+            }
         }
         #endregion
         #endregion

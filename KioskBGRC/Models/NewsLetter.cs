@@ -5,8 +5,10 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using KioskBGRC.Models;
+using KioskBGRC.Views;
 
-namespace KioskBGRC
+namespace KioskBGRC.Models
 {
     /// <summary>
     /// 폴더 내에서 뉴스 데이터를 검색하는 클래스

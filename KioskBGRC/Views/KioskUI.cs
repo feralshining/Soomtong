@@ -11,8 +11,10 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Media;
 using Timer = System.Windows.Forms.Timer;
+using KioskBGRC.Models;
+using KioskBGRC.Views;
 
-namespace KioskBGRC
+namespace KioskBGRC.Views
 {
     #region "[     키오스크 UI 클래스    ]"
     public class KioskUI
@@ -42,7 +44,7 @@ namespace KioskBGRC
             CopyDirectory(srcDir, destDir);
             RESOURCEPATH = filePath;
         }
-        
+
         /// <summary>
         /// 프로그램 홍보 관련 폴더를 로컬 경로로 복사하여 복사된 폴더를 사용합니다.
         /// </summary>
@@ -60,7 +62,7 @@ namespace KioskBGRC
         /// 로컬 경로로 복사한 프로그램 홍보 관련 폴더를 제거합니다.
         /// </summary>
         public void UnloadProgram(string filePath) => DeleteDirectory(filePath);
-   
+
         /// <summary>
         /// 폴더를 복사하는 메소드입니다.
         /// </summary>
@@ -801,7 +803,7 @@ namespace KioskBGRC
             this.targetY = targetY;
             this.isSlidingUp = isSlidingUp;
             this.isVisible = isVisible;
-            if(isSlidingUp)
+            if (isSlidingUp)
                 this.speed = Math.Abs(startY - targetY) / 10; // 초기 속도 설정
             else
                 this.speed = Math.Abs(startY - targetY) / 10; // 초기 속도 설정
@@ -849,8 +851,8 @@ namespace KioskBGRC
                 }
             }
             // 남은 거리 비율에 따라 속도 조절
-            if(isSlidingUp) speed = (int)(Math.Abs(distance) * easingFactor);
-            else speed =  (int)(Math.Abs(distance) * easingFactor * 4);      
+            if (isSlidingUp) speed = (int)(Math.Abs(distance) * easingFactor);
+            else speed = (int)(Math.Abs(distance) * easingFactor * 4);
             speed = Math.Max(speed, 1); // 최소 이동 값 보장
 
             if (isSlidingUp) panel.Top -= speed; // 위로 슬라이드

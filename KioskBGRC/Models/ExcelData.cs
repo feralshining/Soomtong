@@ -2,8 +2,10 @@
 using System.Linq;
 using System.IO;
 using OfficeOpenXml;
+using KioskBGRC.Models;
+using KioskBGRC.Views;
 
-namespace KioskBGRC
+namespace KioskBGRC.Models
 {
     public class ExcelData
     {
@@ -26,7 +28,7 @@ namespace KioskBGRC
                 //}
                 //return address;
                 #endregion
-            } 
+            }
         }
 
         /// <summary>

@@ -10,7 +10,9 @@ using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-namespace KioskBGRC
+using KioskBGRC.Models;
+using KioskBGRC.Views;
+namespace KioskBGRC.Views
 {
     public partial class MainMenu : MetroFramework.Forms.MetroForm
     {
@@ -233,7 +235,7 @@ namespace KioskBGRC
             else if (NetworkInterface.GetIsNetworkAvailable() == false)
             {
                 UI.CreateLog($"{UI.GetCurrentTime()}{Environment.NewLine}{"인터넷에 연결되어 있지 않습니다. 연결 상태를 확인해주세요."}{Environment.NewLine}");
-                MessageBox.Show(new MainMenu() { TopMost = true },ex.Message + Environment.NewLine + "관리자에게 문의하세요.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(new MainMenu() { TopMost = true }, ex.Message + Environment.NewLine + "관리자에게 문의하세요.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             else
             {
@@ -293,7 +295,7 @@ namespace KioskBGRC
                         Location = new Point(440, 600),
                         Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right,
                         BackColor = Color.Transparent,
-                        BackgroundImage = UI.ResizeImage(UI.FastLoadIMG(Path.Combine(UI.RESOURCEPATH, "logo.png")),200,150),
+                        BackgroundImage = UI.ResizeImage(UI.FastLoadIMG(Path.Combine(UI.RESOURCEPATH, "logo.png")), 200, 150),
                         BackgroundImageLayout = ImageLayout.Stretch,
                     };
                     Label titleLabel1 = new Label
@@ -463,7 +465,7 @@ namespace KioskBGRC
                 Location = new Point(440, 600),
                 Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right,
                 BackColor = Color.Transparent,
-                BackgroundImage = UI.ResizeImage(UI.FastLoadIMG(Path.Combine(UI.RESOURCEPATH, "logo.png")),200,150),
+                BackgroundImage = UI.ResizeImage(UI.FastLoadIMG(Path.Combine(UI.RESOURCEPATH, "logo.png")), 200, 150),
                 BackgroundImageLayout = ImageLayout.Stretch,
             };
             Label titleLabel1 = new Label
@@ -587,7 +589,7 @@ namespace KioskBGRC
                     Location = new Point(120, 1040),
                     BackColor = Color.Transparent,
                     BackgroundImageLayout = ImageLayout.Stretch,
-                    BackgroundImage = UI.ResizeImage(UI.FastLoadIMG(UI.RESOURCEPATH + "\\" + "북구장복 사이트 접속 QR.png"),150, 150)
+                    BackgroundImage = UI.ResizeImage(UI.FastLoadIMG(UI.RESOURCEPATH + "\\" + "북구장복 사이트 접속 QR.png"), 150, 150)
                 };
                 //메인 이미지 패널 설정
                 mainPanel = new BlendPanel
@@ -612,7 +614,7 @@ namespace KioskBGRC
                 return;
             }
         }
-        
+
         /// <summary>
         /// 뉴스레터 폴더 내부에 존재하는 하위 폴더 및 내용을 전부 검색해서 리스트화 시킵니다.
         /// </summary>
@@ -633,7 +635,7 @@ namespace KioskBGRC
                 Location = new Point(0, 0),
                 Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right,
                 BackgroundImageLayout = ImageLayout.Stretch,
-                BackgroundImage = UI.ResizeImage(UI.FastLoadIMG(UI.RESOURCEPATH + "\\" + "newsBanner.png"),this.Width, this.Height),
+                BackgroundImage = UI.ResizeImage(UI.FastLoadIMG(UI.RESOURCEPATH + "\\" + "newsBanner.png"), this.Width, this.Height),
                 Visible = false, // 처음엔 숨김
             };
 
@@ -693,7 +695,7 @@ namespace KioskBGRC
             {
                 newsTitle.Text = NewsParser.ReadTextFile(newsData.titlePath);
                 newsContent.Text = NewsParser.ReadTextFile(newsData.contentPath);
-                imgPanel.BackgroundImage = newsData.contentImages.Length > 0 ? UI.ResizeImage(UI.FastLoadIMG(newsData.contentImages[0]),imgPanel.Width, imgPanel.Height) : null;
+                imgPanel.BackgroundImage = newsData.contentImages.Length > 0 ? UI.ResizeImage(UI.FastLoadIMG(newsData.contentImages[0]), imgPanel.Width, imgPanel.Height) : null;
             }
             catch (FileNotFoundException ex)
             {
@@ -738,7 +740,7 @@ namespace KioskBGRC
         private void LoadMainImage()
         {
             if (newsList == null || !newsList.Any()) throw new FileNotFoundException("뉴스 데이터가 비어 있습니다.");
-            
+
             var imageFiles = newsList
                              .Where(news => !string.IsNullOrEmpty(news.mainImage) && File.Exists(news.mainImage))
                              .Select(news => news.mainImage)

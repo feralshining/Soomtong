@@ -7,8 +7,10 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using KioskBGRC.Models;
+using KioskBGRC.Views;
 
-namespace KioskBGRC
+namespace KioskBGRC.Views
 {
     public partial class MessageMenu : MetroFramework.Forms.MetroForm
     {
@@ -16,7 +18,7 @@ namespace KioskBGRC
         {
             InitializeComponent();
         }
-        
+
         public MessageMenu(string data)
         {
             InitializeComponent();
